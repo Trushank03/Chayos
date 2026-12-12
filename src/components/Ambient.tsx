@@ -146,6 +146,14 @@ export function Cursor() {
 /* ------------------------------------------------------------------ */
 export function Preloader() {
   const { entered, enter } = useAmbient();
+
+  /* glide into the site on our own — no choice needed up front */
+  useEffect(() => {
+    if (entered) return;
+    const t = window.setTimeout(enter, 2600);
+    return () => window.clearTimeout(t);
+  }, [entered, enter]);
+
   return (
     <AnimatePresence>
       {!entered && (
@@ -199,25 +207,18 @@ export function Preloader() {
           </motion.p>
 
           <motion.div
-            className="mt-12 flex flex-col items-center gap-4 sm:flex-row"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 1, ease: EASE }}
+            className="mt-12 h-px w-40 overflow-hidden rounded-full bg-butter/20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.4, duration: 0.6 }}
           >
-            <button
-              onClick={() => enter(true)}
-              className="group flex items-center gap-3 rounded-full bg-butter px-8 py-4 text-sm font-medium tracking-wide text-leaf transition hover:bg-gold-soft"
-            >
-              <span aria-hidden>🌧</span> Enter with monsoon sound
-            </button>
-            <button
-              onClick={() => enter(false)}
-              className="rounded-full border border-butter/30 px-8 py-4 text-sm tracking-wide text-butter/90 transition hover:border-butter hover:text-butter"
-            >
-              Enter quietly
-            </button>
+            <motion.div
+              className="h-full bg-gold-soft"
+              initial={{ width: "0%" }}
+              animate={{ width: "100%" }}
+              transition={{ delay: 1.5, duration: 1.1, ease: "easeInOut" }}
+            />
           </motion.div>
-          <p className="absolute bottom-8 text-xs tracking-wider text-butter/50">Best with headphones & a warm cup nearby</p>
         </motion.div>
       )}
     </AnimatePresence>

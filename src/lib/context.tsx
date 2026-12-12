@@ -13,7 +13,7 @@ export const getLenis = () => lenisInstance;
 type Ambient = {
   entered: boolean;
   soundOn: boolean;
-  enter: (withSound: boolean) => void;
+  enter: () => void;
   toggleSound: () => void;
 };
 const AmbientCtx = createContext<Ambient>(null as unknown as Ambient);
@@ -70,12 +70,8 @@ export function Providers({ children }: { children: ReactNode }) {
 
   useEffect(() => () => engine.current?.stop(), []);
 
-  const enter = useCallback((withSound: boolean) => {
+  const enter = useCallback(() => {
     setEntered(true);
-    if (withSound) {
-      engine.current?.start();
-      setSoundOn(true);
-    }
   }, []);
 
   const toggleSound = useCallback(() => {
